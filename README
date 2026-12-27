@@ -1,0 +1,78 @@
+<div align="center">
+
+# 🚀 Future Predictor 2040
+
+### Your Future Is Brighter Than You Think ✨
+
+**A positive website for every human.**
+Whatever problem you face, get hope, a clear solution, and a step-by-step plan until 2040.
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Built%20With-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
+![Free](https://img.shields.io/badge/Price-100%25%20Free-brightgreen?style=for-the-badge)
+
+**[🌐 Live Website](#) • [✨ Features](#-features) • [🔮 How It Works](#-how-it-works) • [▶️ Run Locally](#️-run-locally)**
+
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200" width="100%" alt="Future Predictor 2040">
+
+</div>
+
+---
+
+## 📊 At A Glance
+
+| 🌍 For | 🗓️ Plan Until | 😟 Problems Covered | 💰 Price |
+|---|---|---|---|
+| Every Human | 2040 | 8 Life Problems | 100% Free |
+
+---
+
+## ✨ Features
+
+| Feature | What You Get |
+|---|---|
+| ✨ **Hope First** | A positive feeling the moment you open the website |
+| 🔮 **3 Futures** | Best, Normal and Risk future for your problem |
+| 🌟 **Future Score** | Your score out of 100 |
+| 🛸 **2040 Timeline** | 2027 → 2030 → 2035 → 2040 clear roadmap |
+| ✅ **Daily Plan** | One small step to follow every day |
+| 📥 **PDF Report** | Download your personal Hope Report |
+
+---
+
+## 😟 Problems We Help With
+
+🎓 Study / Exam &nbsp;•&nbsp; 💼 Career / Job &nbsp;•&nbsp; 💰 Money / Loan &nbsp;•&nbsp; ❤️ Health
+
+🧠 Stress &nbsp;•&nbsp; 👨‍👩‍👧 Family &nbsp;•&nbsp; 📱 Phone Addiction &nbsp;•&nbsp; 🌦️ Climate / City
+
+---
+
+## 🔮 How It Works
+
+### 1️⃣ Tell Your Problem
+Select your problem and enter your name, age and goal.
+
+### 2️⃣ See Your Future
+Get your Best, Normal and Risk futures with a Future Score.
+
+### 3️⃣ Follow The Plan
+Follow the daily plan and download your PDF Hope Report.
+
+---
+
+## 🛠️ Built With
+
+- **Python** - Main programming language
+- **Streamlit** - Website framework
+- **fpdf2** - PDF report generation
+- **HTML / CSS** - Real website look and animations
+
+---
+
+## ▶️ Run Locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
