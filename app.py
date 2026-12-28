@@ -66,50 +66,9 @@ problems={
  "🌦️ Climate / City":{"risk":"Heat and water problems by 2040","solution":"Save water and plant trees","daily":"Reduce plastic and save water","future":"Safe, green and healthy city"},
 }
 def create_pdf(name,age,problem,goal,score,tip):
- p=problems[problem]; pdf=FPDF(); pdf.add_page(); pdf.set_fill_color(124,77,255); pdf.set_font("Arial","B",20)
- pdf.cell(0,16,"Future Predictor 2040 Report",ln=True,align="C",fill=True); pdf.ln(4); pdf.set_font("Arial","",12)
- for line in [f"Name: {name}",f"Age: {age}",f"Problem: {problem}",f"Goal: {goal}",f"Future Score: {score}/100","",f"Solution: {p['solution']}",f"Daily Plan: {p['daily']}",f"Your 2040: {p['future']}","",tip]:
-  pdf.multi_cell(0,8,line)
- return pdf.output(dest="S").encode("latin-1",errors="ignore")
-
-st.markdown('<div class="section"><h2>🔮 Try Your Future Now</h2><p>Free, in 10 seconds see your 2040 plan</p></div>',unsafe_allow_html=True)
-st.markdown('<div class="glass">',unsafe_allow_html=True)
-a,b=st.columns(2)
-with a:
- name=st.text_input("👤 Your Name",placeholder="Ex: Ram"); age=st.slider("🎂 Your Age",10,70,20)
- problem=st.selectbox("😟 Your Problem",list(problems.keys())); goal=st.text_input("🎯 Your Dream / Goal",placeholder="Ex: Happy Life")
-with b:
- hours=st.slider("⏰ Hours For Yourself Daily",0,10,3); sleep=st.slider("😴 Sleep Hours",3,10,7)
- phone=st.slider("📱 Phone Hours",0,12,4); money=st.selectbox("💰 Money Situation",["Low","Medium","Good"])
-predict=st.button("🚀 SHOW MY 2040 FUTURE →")
-st.markdown('</div>',unsafe_allow_html=True)
-
-if predict:
- if not name: st.warning("Please enter your name first!")
- else:
-  st.balloons(); score=max(5,min(98,40+hours*6+sleep*3-phone*4+(10 if money=="Good" else 5 if money=="Medium" else 0)))
-  p=problems[problem]; tip=f"{name}, one small step daily becomes a big victory by 2040!"
-  st.success(f"✨ {name}, your future is bright. Here is your plan:")
-  st.metric("🌟 Future Score",f"{score}/100"); st.progress(score/100)
-  x,y,z=st.columns(3)
-  with x: st.markdown(f'<div class="card best"><h2>🟢 BEST 2040</h2><p>{p["future"]}</p></div>',unsafe_allow_html=True)
-  with y: st.markdown('<div class="card normal"><h2>🟣 NORMAL</h2><p>Average life, you manage everything</p></div>',unsafe_allow_html=True)
-  with z: st.markdown(f'<div class="card worst"><h2>🔴 RISK</h2><p>{p["risk"]}</p><p>✅ You can stop this by changing today</p></div>',unsafe_allow_html=True)
-  st.markdown("### 🛸 Your Hope Timeline")
-  for yr,tx in [("2027 ✨","Your new habit starts"),("2030 🚀","You become stronger"),("2035 🪐","Stable and happy life"),("2040 🌈","Your dream life")]:
-   st.markdown(f'<div class="plan"><b>{yr}</b> — {tx}</div>',unsafe_allow_html=True)
-  st.info(f"**Solution:** {p['solution']}"); st.success(f"**Daily Plan:** {p['daily']}"); st.warning(f"💡 {tip}")
-  st.download_button("📥 Download Report (PDF)",create_pdf(name,age,problem,goal,score,tip),f"{name}_2040_Report.pdf","application/pdf")
-
-st.markdown('<div class="section"><h2>💬 People Stories</h2></div>',unsafe_allow_html=True)
-s1,s2,s3=st.columns(3)
-with s1: st.markdown('<div class="mini">⭐⭐⭐⭐⭐<p>"My study stress reduced, I follow the daily plan."</p><b>- Student</b></div>',unsafe_allow_html=True)
-with s2: st.markdown('<div class="mini">⭐⭐⭐⭐⭐<p>"The money plan is so simple, I started saving."</p><b>- Young Worker</b></div>',unsafe_allow_html=True)
-with s3: st.markdown('<div class="mini">⭐⭐⭐⭐⭐<p>"I felt hope the moment I opened this website."</p><b>- Happy User</b></div>',unsafe_allow_html=True)
-
-st.markdown('<div class="section"><h2>❓ FAQ</h2></div>',unsafe_allow_html=True)
-with st.expander("Is this website free?"): st.write("Yes, 100% free. Anyone can use it.")
-with st.expander("Is my data saved?"): st.write("No. Your details stay with you only.")
-with st.expander("How does it plan until 2040?"): st.write("Based on your problem, hours, sleep and phone use, it gives a timeline and daily plan.")
-
-st.markdown('<div class="footer"><h3 style="color:white">🚀 FUTURE PREDICTOR 2040</h3>Home • Features • Predictor • Stories • FAQ<br><br>Your Future Is Brighter Than You Think ✨<br>Made with Hope in Python • © 2026</div>',unsafe_allow_html=True)
+ clean_problem = problem.encode("ascii","ignore").decode().strip()
+ p=problems[problem]; pdf=FPDF(); pdf.add_page(); pdf.set_fill_color(124,77,255); pdf.set_font("Helvetica","B",20)
+ pdf.cell(0,16,"Future Predictor 2040 Report",ln=True,align="C",fill=True); pdf.ln(4); pdf.set_font("Helvetica","",12)
+ for line in [f"Name: {name}",f"Age: {age}",f"Problem: {clean_problem}",f"Goal: {goal}",f"Future Score: {score}/100","",f"Solution: {p['solution']}",f"Daily Plan: {p['daily']}",f"Your 2040: {p['future']}","",tip]:
+  pdf.multi_cell(0,8,line.encode("ascii","ignore").decode())
+ return bytes(pdf.output())
