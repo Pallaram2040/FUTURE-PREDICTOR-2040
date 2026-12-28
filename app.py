@@ -54,17 +54,36 @@ problems={
 }
 def clean_text(t):
     return t.encode("ascii","ignore").decode()
+
 def create_pdf(name,age,problem,goal,score,tip):
-    p=problems[problem]
-    pdf=FPDF()
+    p = problems[problem]
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.set_margins(10, 10, 10)
     pdf.add_page()
+    pdf.set_xy(10, 10)
     pdf.set_fill_color(124,77,255)
+    pdf.set_text_color(255,255,255)
     pdf.set_font("Helvetica","B",20)
     pdf.cell(0,16,"Future Predictor 2040 Report",ln=True,align="C",fill=True)
-    pdf.ln(4)
+    pdf.set_text_color(0,0,0)
+    pdf.ln(6)
     pdf.set_font("Helvetica","",12)
-    lines=[f"Name: {name}",f"Age: {age}",f"Problem: {problem}",f"Goal: {goal}",f"Future Score: {score}/100","",f"Solution: {p['solution']}",f"Daily Plan: {p['daily']}",f"Your 2040: {p['future']}","",tip]
+    lines = [
+        f"Name: {name}",
+        f"Age: {age}",
+        f"Problem: {problem}",
+        f"Goal: {goal}",
+        f"Future Score: {score}/100",
+        "",
+        f"Solution: {p['solution']}",
+        f"Daily Plan: {p['daily']}",
+        f"Your 2040: {p['future']}",
+        "",
+        tip
+    ]
     for line in lines:
+        pdf.set_x(10)
         pdf.multi_cell(0,8,clean_text(line))
     return bytes(pdf.output())
 st.markdown('<div class="section"><h2>Try Your Future Now</h2><p>Free, in 10 seconds see your 2040 plan</p></div>',unsafe_allow_html=True)
