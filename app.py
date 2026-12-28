@@ -68,23 +68,76 @@ def create_pdf(name,age,problem,goal,score,tip):
     pdf.cell(0,16,"Future Predictor 2040 Report",ln=True,align="C",fill=True)
     pdf.set_text_color(0,0,0)
     pdf.ln(6)
-    pdf.set_font("Helvetica","",12)
-    lines = [
-        f"Name: {name}",
-        f"Age: {age}",
-        f"Problem: {problem}",
-        f"Goal: {goal}",
-        f"Future Score: {score}/100",
-        "",
-        f"Solution: {p['solution']}",
-        f"Daily Plan: {p['daily']}",
-        f"Your 2040: {p['future']}",
-        "",
-        tip
-    ]
-    for line in lines:
+
+    def heading(text):
+        pdf.ln(4)
         pdf.set_x(10)
-        pdf.multi_cell(0,8,clean_text(line))
+        pdf.set_fill_color(0,229,255)
+        pdf.set_font("Helvetica","B",14)
+        pdf.cell(0,10,clean_text(text),ln=True,fill=True)
+        pdf.set_font("Helvetica","",12)
+
+    def line(text):
+        pdf.set_x(10)
+        pdf.multi_cell(0,8,clean_text(text))
+
+    pdf.set_font("Helvetica","",12)
+    line(f"Name: {name}")
+    line(f"Age: {age}")
+    line(f"Problem: {problem}")
+    line(f"Goal: {goal}")
+    line(f"Future Score: {score}/100")
+
+    heading("1. Your Solution")
+    line(p['solution'])
+    line(f"Your 2040 Life: {p['future']}")
+    line(tip)
+
+    heading("2. Daily Schedule")
+    line("05:30 AM - Wake up, water, fresh air")
+    line("06:00 AM - Exercise / Walk 30 minutes")
+    line("07:00 AM - Bath, breakfast, plan your day")
+    line("08:00 AM - Main work / study session 1")
+    line("11:00 AM - Small break, no phone scrolling")
+    line("11:30 AM - Main work / study session 2")
+    line("01:00 PM - Lunch and rest")
+    line("03:00 PM - Practice / project / skill work")
+    line(f"05:00 PM - Daily Plan: {p['daily']}")
+    line("07:00 PM - Family time, walk, light exercise")
+    line("08:30 PM - Dinner, plan tomorrow")
+    line("09:30 PM - Revision / reading, phone away")
+    line("10:30 PM - Sleep")
+
+    heading("3. Weekly Planning")
+    line("Monday to Friday - Follow daily schedule fully")
+    line("Saturday - Revise whole week, clear pending work")
+    line("Sunday - Rest, family time, plan next week")
+    line("Every Sunday night - Write 3 goals for next week")
+
+    heading("4. 90 Days Plan")
+    line("Day 1 to 30 - Build habit. Do daily plan without missing.")
+    line("Day 31 to 60 - Increase speed. Practice more, phone less.")
+    line("Day 61 to 90 - Test yourself. See your progress and improve weak points.")
+
+    heading("5. Year Planning Until 2040")
+    line("2026 - Start today. Small step every day.")
+    line("2027 - Your new habit becomes strong.")
+    line("2028 - First big result. Confidence increases.")
+    line("2030 - You become skilled and stable.")
+    line("2035 - Good income, happy and peaceful life.")
+    line("2040 - Your dream life. " + p['future'])
+
+    heading("6. Monthly Checklist")
+    line("[ ] Followed daily schedule 25 days?")
+    line("[ ] Saved money this month?")
+    line("[ ] Learned one new skill / topic?")
+    line("[ ] Health good? Sleep and exercise done?")
+    line("[ ] Next month 3 goals written?")
+
+    heading("Final Message")
+    line(f"{name}, do not wait for tomorrow. Start today with one small step.")
+    line("One small step daily becomes a big victory by 2040!")
+
     return bytes(pdf.output())
 st.markdown('<div class="section"><h2>Try Your Future Now</h2><p>Free, in 10 seconds see your 2040 plan</p></div>',unsafe_allow_html=True)
 st.markdown('<div class="glass">',unsafe_allow_html=True)
